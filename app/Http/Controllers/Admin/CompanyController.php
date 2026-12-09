@@ -7,17 +7,21 @@ use App\Http\Requests\Admin\CompanyRequest;
 use App\Models\Company;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
-class CompanyController extends Controller
+class CompanyController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view companies')->only('index');
-        $this->middleware('permission:create companies')->only(['create', 'store']);
-        $this->middleware('permission:edit companies')->only(['edit', 'update']);
-        $this->middleware('permission:delete companies')->only('destroy');
+        return [
+            new Middleware('permission:view companies', only: ['index']),
+            new Middleware('permission:create companies', only: ['create', 'store']),
+            new Middleware('permission:edit companies', only: ['edit', 'update']),
+            new Middleware('permission:delete companies', only: ['destroy']),
+        ];
     }
 
     public function index(Request $request): View

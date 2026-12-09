@@ -6,16 +6,20 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TagRequest;
 use App\Models\Tag;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\View\View;
 
-class TagController extends Controller
+class TagController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view tags')->only('index');
-        $this->middleware('permission:create tags')->only(['create', 'store']);
-        $this->middleware('permission:edit tags')->only(['edit', 'update']);
-        $this->middleware('permission:delete tags')->only('destroy');
+        return [
+            new Middleware('permission:view tags', only: ['index']),
+            new Middleware('permission:create tags', only: ['create', 'store']),
+            new Middleware('permission:edit tags', only: ['edit', 'update']),
+            new Middleware('permission:delete tags', only: ['destroy']),
+        ];
     }
 
     public function index(): View
