@@ -3,7 +3,7 @@
 
     <div class="pixel-border bg-retro-panel p-6 flex flex-col md:flex-row gap-6">
         <div class="shrink-0 mx-auto md:mx-0">
-            <div class="pixel-border !border-2 inline-block">
+            <div class="pixel-border border-2! inline-block">
                 <img src="{{ asset('storage/images/Profile.png') }}" alt="Profile" class="w-48 h-48 object-cover">
             </div>
         </div>

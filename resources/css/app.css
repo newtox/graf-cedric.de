@@ -1,8 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap') layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-pixel: 'Press Start 2P', cursive;
+  --font-mono: 'VT323', monospace;
+
+  --color-retro-bg: rgb(var(--c-bg));
+  --color-retro-panel: rgb(var(--c-panel));
+  --color-retro-panelLight: rgb(var(--c-panel-light));
+  --color-retro-border: rgb(var(--c-border));
+  --color-retro-accent: rgb(var(--c-accent));
+  --color-retro-accent2: rgb(var(--c-accent2));
+  --color-retro-text: rgb(var(--c-text));
+  --color-retro-muted: rgb(var(--c-muted));
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 :root {
     color-scheme: dark;

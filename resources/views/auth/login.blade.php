@@ -28,7 +28,7 @@
                 {{ __('auth_pages.remember_me') }}
             </label>
 
-            <button type="submit" class="w-full pixel-border !border-2 px-4 py-2 font-pixel text-xs bg-retro-accent text-white">
+            <button type="submit" class="w-full pixel-border border-2! px-4 py-2 font-pixel text-xs bg-retro-accent text-white">
                 {{ __('auth_pages.sign_in') }}
             </button>
         </form>

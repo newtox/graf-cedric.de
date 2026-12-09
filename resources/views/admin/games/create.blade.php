@@ -13,7 +13,7 @@
 
         <div class="mb-4">
             <label class="font-pixel text-xs text-retro-accent2 block mb-2">{{ __('games.fields.thumbnail') }}</label>
-            <input type="file" name="thumbnail" accept="image/*" class="w-full font-mono text-sm text-retro-muted file:mr-3 file:py-2 file:px-3 file:border-0 file:pixel-border file:!border-2 file:bg-retro-panelLight file:text-retro-text file:font-pixel file:text-xs">
+            <input type="file" name="thumbnail" accept="image/*" class="w-full font-mono text-sm text-retro-muted file:mr-3 file:py-2 file:px-3 file:border-0 file:pixel-border file:border-2! file:bg-retro-panelLight file:text-retro-text file:font-pixel file:text-xs">
             @error('thumbnail') <p class="text-red-400 font-mono text-sm mt-1">{{ $message }}</p> @enderror
         </div>
 
@@ -39,7 +39,7 @@
                     <label class="cursor-pointer">
                         <input type="checkbox" name="tags[]" value="{{ $tag->id }}" class="peer hidden"
                                {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}>
-                        <span class="inline-block px-3 py-1 font-pixel text-xs bg-retro-bg text-retro-text peer-checked:bg-[var(--tag-color)] peer-checked:text-white transition" style="--tag-color: {{ $tag->color_hex }}">
+                        <span class="inline-block px-3 py-1 font-pixel text-xs bg-retro-bg text-retro-text peer-checked:bg-(--tag-color) peer-checked:text-white transition" style="--tag-color: {{ $tag->color_hex }}">
                             {{ $tag->name }}
                         </span>
                     </label>
@@ -49,10 +49,10 @@
         </div>
 
         <div class="flex gap-3 mt-6">
-            <a href="{{ route('admin.games.index') }}" class="pixel-border !border-2 px-4 py-2 font-pixel text-xs bg-retro-bg text-retro-text">
+            <a href="{{ route('admin.games.index') }}" class="pixel-border border-2! px-4 py-2 font-pixel text-xs bg-retro-bg text-retro-text">
                 &larr;
             </a>
-            <button type="submit" class="pixel-border !border-2 px-4 py-2 font-pixel text-xs bg-retro-accent text-white">
+            <button type="submit" class="pixel-border border-2! px-4 py-2 font-pixel text-xs bg-retro-accent text-white">
                 {{ __('games.create') }}
             </button>
         </div>

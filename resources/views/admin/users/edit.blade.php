@@ -50,8 +50,8 @@
         </div>
 
         <div class="flex gap-3">
-            <a href="{{ route('admin.users.index') }}" class="pixel-border !border-2 px-4 py-2 font-pixel text-xs bg-retro-panelLight text-retro-text">&larr;</a>
-            <button type="submit" class="pixel-border !border-2 px-4 py-2 font-pixel text-xs bg-retro-accent text-white">
+            <a href="{{ route('admin.users.index') }}" class="pixel-border border-2! px-4 py-2 font-pixel text-xs bg-retro-panelLight text-retro-text">&larr;</a>
+            <button type="submit" class="pixel-border border-2! px-4 py-2 font-pixel text-xs bg-retro-accent text-white">
                 {{ __('users.edit') }}
             </button>
         </div>

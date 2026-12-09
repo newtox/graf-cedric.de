@@ -9,7 +9,7 @@
 
             <div x-data="{ open: false }" class="relative">
                 <button type="button" @click="open = !open"
-                    class="pixel-border !border-2 px-3 py-2 font-pixel text-xs bg-retro-panel text-retro-text">
+                    class="pixel-border border-2! px-3 py-2 font-pixel text-xs bg-retro-panel text-retro-text">
                     {{ __('games.fields.tags') }}
                 </button>
                 <div x-show="open" x-cloak @click.outside="open = false"
@@ -22,7 +22,7 @@
                             {{ $tag->name }}
                         </label>
                     @endforeach
-                    <button type="submit" class="w-full mt-2 pixel-border !border-2 px-3 py-1.5 font-pixel text-xs bg-retro-accent text-white">
+                    <button type="submit" class="w-full mt-2 pixel-border border-2! px-3 py-1.5 font-pixel text-xs bg-retro-accent text-white">
                         {{ __('games.fields.filter') }}
                     </button>
                 </div>

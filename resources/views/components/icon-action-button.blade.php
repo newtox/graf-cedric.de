@@ -8,6 +8,6 @@
 @endphp
 
 <{{ $tag }} @if($href) href="{{ $href }}" @else type="button" @endif title="{{ $label }}"
-    {{ $attributes->merge(['class' => "w-10 h-10 flex items-center justify-center pixel-border !border-2 $variantClasses hover:opacity-80 transition"]) }}>
+    {{ $attributes->merge(['class' => "w-10 h-10 flex items-center justify-center pixel-border border-2! $variantClasses hover:opacity-80 transition"]) }}>
     {{ $slot }}
 </{{ $tag }}>

@@ -14,7 +14,7 @@
         <h1 class="font-pixel text-sm sm:text-base mb-4">{{ $title }}</h1>
         <p class="font-mono text-lg text-retro-muted max-w-sm mb-8">{{ $text }}</p>
 
-        <a href="{{ route('home') }}" class="pixel-border !border-2 px-6 py-3 font-pixel text-xs bg-retro-accent text-white">
+        <a href="{{ route('home') }}" class="pixel-border border-2! px-6 py-3 font-pixel text-xs bg-retro-accent text-white">
             {{ __('menu.dashboard') }}
         </a>
     </div>

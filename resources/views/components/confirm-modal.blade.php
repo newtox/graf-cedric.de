@@ -7,10 +7,10 @@
         <p class="font-pixel text-xs text-retro-accent2 mb-2">{{ __('common.confirm_delete_title') }}</p>
         <p class="font-mono text-lg text-retro-muted mb-4">{{ __('common.confirm_delete_text') }}</p>
         <div class="flex gap-3 justify-center">
-            <button type="button" @click="{{ $show }} = false" class="pixel-border !border-2 px-4 py-2 font-pixel text-xs bg-retro-panelLight text-retro-text">
+            <button type="button" @click="{{ $show }} = false" class="pixel-border border-2! px-4 py-2 font-pixel text-xs bg-retro-panelLight text-retro-text">
                 {{ __('common.cancel') }}
             </button>
-            <button type="button" @click="{{ $onConfirm }}" class="pixel-border !border-2 px-4 py-2 font-pixel text-xs bg-red-700 text-white">
+            <button type="button" @click="{{ $onConfirm }}" class="pixel-border border-2! px-4 py-2 font-pixel text-xs bg-red-700 text-white">
                 {{ __('common.delete') }}
             </button>
         </div>

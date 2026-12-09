@@ -2,7 +2,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h2 class="font-pixel text-sm text-retro-accent2">{{ __('tags.title') }}</h2>
         @can('create tags')
-            <a href="{{ route('admin.tags.create') }}" class="pixel-border !border-2 px-4 py-2 font-pixel text-xs bg-retro-accent text-white">
+            <a href="{{ route('admin.tags.create') }}" class="pixel-border border-2! px-4 py-2 font-pixel text-xs bg-retro-accent text-white">
                 + {{ __('tags.create') }}
             </a>
         @endcan

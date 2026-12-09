@@ -21,7 +21,7 @@
                         <p class="text-retro-muted text-sm font-pixel mb-2">{{ __('games.fields.developer_name') }}</p>
                         <div class="flex items-center gap-3">
                             @if($game->developer->image)
-                                <div class="w-16 h-16 bg-retro-panelLight pixel-border !border-2 flex items-center justify-center"
+                                <div class="w-16 h-16 bg-retro-panelLight pixel-border border-2! flex items-center justify-center"
                                      style="background-image: url('{{ $game->developer->image }}'); background-size: contain; background-repeat: no-repeat; background-position: center;">
                                 </div>
                             @endif
@@ -35,7 +35,7 @@
                         <p class="text-retro-muted text-sm font-pixel mb-2">{{ __('games.fields.publisher_name') }}</p>
                         <div class="flex items-center gap-3">
                             @if($game->publisher->image)
-                                <div class="w-16 h-16 bg-retro-panelLight pixel-border !border-2 flex items-center justify-center"
+                                <div class="w-16 h-16 bg-retro-panelLight pixel-border border-2! flex items-center justify-center"
                                      style="background-image: url('{{ $game->publisher->image }}'); background-size: contain; background-repeat: no-repeat; background-position: center;">
                                 </div>
                             @endif

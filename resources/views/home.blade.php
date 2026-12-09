@@ -27,7 +27,7 @@
                     <span>{{ $tag->name }}</span>
                     <span>{{ $tag->games_count }} {{ __('home.entries') }}</span>
                 </div>
-                <div class="w-full h-4 bg-retro-bg pixel-border !border-2">
+                <div class="w-full h-4 bg-retro-bg pixel-border border-2!">
                     <div class="h-full"
                          style="width: {{ $stats['total_games'] > 0 ? ($tag->games_count / $stats['total_games']) * 100 : 0 }}%; background-color: {{ $tag->color_hex }}">
                     </div>
