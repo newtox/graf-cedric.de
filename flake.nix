@@ -10,29 +10,20 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
+
+        php = pkgs.php85.withExtensions ({ enabled, all }: pkgs.lib.unique (enabled ++ (with all; [
+          pdo_mysql
+          pdo_sqlite
+          intl
+          zip
+        ])));
       in
       {
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            (php84.override {
-              extensions = { all, enabled }: with all; enabled ++ [
-                pdo
-                pdo_mysql
-                pdo_sqlite
-                dom
-                mbstring
-                xml
-                curl
-                zip
-                intl
-                filter
-                session
-                openssl
-                tokenizer
-              ];
-            })
-            php84Packages.composer
-            nodejs_22
+            php
+            php.packages.composer
+            nodejs_24
             vscodium
           ];
         };
