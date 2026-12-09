@@ -22,10 +22,12 @@ Welcome to the **Graf-Cedric.de** repository! This is a Laravel-based web applic
 
 ### Prerequisites
 
-- **PHP 8.4+**: Ensure PHP is installed with required extensions
+- **PHP 8.5**: Ensure PHP is installed with required extensions (`pdo_mysql`, `pdo_sqlite`, `mbstring`, `intl`, `zip`)
 - **Composer**: For PHP dependency management
-- **Node.js & NPM**: For frontend asset compilation
+- **Node.js 24 & NPM**: For frontend asset compilation
 - **MySQL/MariaDB**: For database management
+
+A [Nix flake](./flake.nix) is included if you prefer a reproducible dev shell (`nix develop`) instead of installing PHP/Node manually.
 
 ### Installation
 
@@ -56,15 +58,14 @@ cd graf-cedric.de
 
 #### Backend (composer.json):
 - **Laravel Framework**: ^13.10
-- **Laravel Sanctum**: ^4.0
 - **Spatie Laravel Permission**: ^6.10
 
 Authentication (login/logout only) is handled by a lightweight, self-maintained controller set in `app/Http/Controllers/Auth/` and `routes/auth.php`, following the same conventions Laravel Breeze scaffolds. There is no public registration, password reset, or email verification — accounts are created and managed manually via the admin panel.
 
 #### Frontend (package.json):
-- **Tailwind CSS**: ^3.4
+- **Tailwind CSS**: ^4.3 (via `@tailwindcss/vite`)
 - **Alpine.js**: ^3.17
-- **Vite**: ^4.0.0
+- **Vite**: ^8.4
 
 ### Usage
 
@@ -73,9 +74,17 @@ Authentication (login/logout only) is handled by a lightweight, self-maintained 
 - Manage users, roles, and passwords under `/admin/users` — there is no public registration
 - Manage companies (developers/publishers) and their logos under `/admin/companies`
 
+### Tests
+
+```bash
+php artisan test
+```
+
+The tests use an in-memory SQLite database, so no MySQL is needed for them.
+
 ## Deployment
 
-On every push to `main`, the GitHub Action in `.github/workflows/docker.yml` builds a Docker image and publishes it as `ghcr.io/newtox/graf-cedric`. The commit count shown on the start page is baked into the image at build time.
+On every push to `main`, the GitHub Action in `.github/workflows/ci.yml` runs the tests first and then builds a Docker image and publishes it as `ghcr.io/newtox/graf-cedric`. The commit count shown on the start page is baked into the image at build time.
 
 The server runs the image from `docker-compose.yml` as a Portainer stack:
 
