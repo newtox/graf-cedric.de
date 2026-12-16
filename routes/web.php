@@ -27,6 +27,7 @@ Route::controller(GameController::class)
             ->missing(function (Request $request) {
                 $value = $request->route('game');
 
+                // Games used to be linked by ID; old /games/<id> links redirect to the slug URL.
                 if (ctype_digit((string) $value) && $game = Game::find($value)) {
                     return redirect()->route('games.show', $game, 301);
                 }
