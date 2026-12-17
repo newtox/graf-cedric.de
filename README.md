@@ -13,12 +13,15 @@ This work is licensed under a
 
 Welcome to the **Graf-Cedric.de** repository! This is a Laravel-based web application designed for game management with comprehensive admin capabilities, built using modern PHP and JavaScript technologies.
 
-## Overview
+## Features
 
-- **Functionality**: A robust game management system with user roles, permissions, and a clean admin interface
-- **Technology**: Built with Laravel 13, Tailwind CSS and Alpine.js — custom retro pixel-art theme with sidebar navigation
+A robust game management system with user roles, permissions, and a clean admin interface
 
-## How to Use
+## Stack
+
+Built with Laravel 13, Tailwind CSS and Alpine.js — custom retro pixel-art theme with sidebar navigation
+
+## Local setup
 
 ### Prerequisites
 
@@ -97,13 +100,15 @@ To update: push to `main`, wait for the action to finish, then use **Pull and re
 
 ## Contributing
 
-Want to improve Graf Cedric von Leuchtenberg's Website? Here's how:
+Bug reports and ideas are welcome as issues. If you want to change something yourself:
 
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/your-feature`
-3. **Commit** your changes: `git commit -m 'Add: your feature'`
-4. **Push** to your branch: `git push origin feature/your-feature`
-5. Submit a **pull request**
+1. Fork the repository
+2. Create a branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m 'Add your feature'`
+4. Push the branch: `git push origin feature/your-feature`
+5. Open a pull request
+
+How to run it locally is described under [Local setup](#local-setup). For bigger changes, please open an issue first so we can talk about it.
 
 ## License
 
