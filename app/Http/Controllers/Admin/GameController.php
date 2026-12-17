@@ -24,6 +24,9 @@ class GameController extends Controller implements HasMiddleware
         ];
     }
 
+    /**
+     * Lists the games for admins, filtered by a search in title and developer and by tags.
+     */
     public function index(Request $request): View
     {
         $query = Game::with(['tags', 'developer', 'publisher']);
@@ -55,6 +58,10 @@ class GameController extends Controller implements HasMiddleware
         return view('admin.games.create', compact('tags', 'companies'));
     }
 
+    /**
+     * Creates a game with its developer, publisher, thumbnail and tags.
+     * Developer and publisher can be picked from the list or created on the fly.
+     */
     public function store(GameRequest $request): RedirectResponse
     {
         $validated = $request->validated();
@@ -86,6 +93,9 @@ class GameController extends Controller implements HasMiddleware
         return view('admin.games.edit', compact('game', 'tags', 'companies'));
     }
 
+    /**
+     * Saves a game. Developer and publisher can be picked from the list or created on the fly.
+     */
     public function update(GameRequest $request, Game $game): RedirectResponse
     {
         $validated = $request->validated();
@@ -116,6 +126,13 @@ class GameController extends Controller implements HasMiddleware
             ->with('success', __('games.messages.deleted'));
     }
 
+    /**
+     * Finds the chosen developer or publisher, or creates it if the admin entered a new one.
+     * Saves an uploaded logo for it either way, and returns its ID.
+     *
+     * @param  Request  $request
+     * @param  string  $prefix  developer or publisher, the prefix of the form fields.
+     */
     private function resolveCompanyId(Request $request, string $prefix): int
     {
         $mode = $request->input($prefix . '_mode');

@@ -9,6 +9,10 @@ use Illuminate\View\View;
 
 class GameController extends Controller
 {
+    /**
+     * Lists the games, filtered by a search in title and developer and by tags.
+     * AJAX requests only get the game cards, so the list can update without reloading the page.
+     */
     public function index(Request $request): View
     {
         $query = Game::with(['tags', 'developer', 'publisher']);

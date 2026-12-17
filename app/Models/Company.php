@@ -23,6 +23,9 @@ class Company extends Model
         return $this->hasMany(Game::class, 'publisher_company_id');
     }
 
+    /**
+     * Returns the logo as a public URL, or null if the company has none.
+     */
     protected function image(): Attribute
     {
         return Attribute::make(

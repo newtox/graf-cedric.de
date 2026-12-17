@@ -61,6 +61,9 @@ class CompanyController extends Controller implements HasMiddleware
         return view('admin.companies.edit', compact('company'));
     }
 
+    /**
+     * Saves the company and replaces the old logo if a new one was uploaded.
+     */
     public function update(CompanyRequest $request, Company $company): RedirectResponse
     {
         $data = $request->validated();
@@ -78,6 +81,9 @@ class CompanyController extends Controller implements HasMiddleware
             ->with('success', __('companies.messages.updated'));
     }
 
+    /**
+     * Deletes the company and its logo.
+     */
     public function destroy(Company $company): RedirectResponse
     {
         if ($company->getRawOriginal('image')) {

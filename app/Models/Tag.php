@@ -16,6 +16,9 @@ class Tag extends Model
         'color'
     ];
 
+    /**
+     * Sorts tags by name everywhere.
+     */
     protected static function boot(): void
     {
         parent::boot();
@@ -29,6 +32,10 @@ class Tag extends Model
         return $this->belongsToMany(Game::class);
     }
 
+    /**
+     * The tag color as #rrggbb, also if it was saved without the #.
+     * Falls back to gray if no valid color is set.
+     */
     protected function colorHex(): Attribute
     {
         return Attribute::make(

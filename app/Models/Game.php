@@ -21,6 +21,10 @@ class Game extends Model
         'thumbnail',
     ];
 
+    /**
+     * Sorts games by title everywhere and gives each game a unique slug
+     * when it's created or its title changes.
+     */
     protected static function boot(): void
     {
         parent::boot();
@@ -35,6 +39,12 @@ class Game extends Model
         });
     }
 
+    /**
+     * Builds a URL slug from the title and appends -2, -3 and so on if it's already taken.
+     *
+     * @param  string  $title
+     * @param  int|null  $ignoreId  The game being saved, so it doesn't clash with its own slug.
+     */
     public static function uniqueSlug(string $title, ?int $ignoreId = null): string
     {
         $base = Str::slug($title) ?: 'game';
@@ -57,16 +67,25 @@ class Game extends Model
         return $this->belongsToMany(Tag::class);
     }
 
+    /**
+     * The company that made the game.
+     */
     public function developer(): BelongsTo
     {
         return $this->belongsTo(Company::class, 'developer_company_id');
     }
 
+    /**
+     * The company that published the game.
+     */
     public function publisher(): BelongsTo
     {
         return $this->belongsTo(Company::class, 'publisher_company_id');
     }
 
+    /**
+     * Returns the thumbnail as a public URL, or null if the game has none.
+     */
     protected function thumbnail(): Attribute
     {
         return Attribute::make(

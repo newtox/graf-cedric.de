@@ -35,6 +35,9 @@ class UserController extends Controller implements HasMiddleware
         return view('admin.users.create', compact('roles'));
     }
 
+    /**
+     * Creates a user with the chosen roles.
+     */
     public function store(UserRequest $request): RedirectResponse
     {
         $validated = $request->validated();
@@ -57,6 +60,9 @@ class UserController extends Controller implements HasMiddleware
         return view('admin.users.edit', compact('user', 'roles'));
     }
 
+    /**
+     * Saves the user and their roles. The password is only changed if a new one is entered.
+     */
     public function update(UserRequest $request, User $user): RedirectResponse
     {
         $validated = $request->validated();
@@ -78,6 +84,9 @@ class UserController extends Controller implements HasMiddleware
             ->with('success', __('users.messages.updated'));
     }
 
+    /**
+     * Deletes the user. Admins can't delete their own account.
+     */
     public function destroy(User $user): RedirectResponse
     {
         if ($user->id === auth()->id()) {

@@ -9,6 +9,9 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
+    /**
+     * Shows the start page with counts, the newest games and the number of games per tag.
+     */
     public function index(): View
     {
         $commitCount = (int) config('app.total_commits');
