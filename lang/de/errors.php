@@ -13,4 +13,8 @@ return [
     'error_429_text' => 'Bitte warte einen Moment, bevor du es erneut versuchst.',
     'error_503_title' => 'Wartungsarbeiten',
     'error_503_text' => 'Die Seite ist gerade wegen Wartungsarbeiten nicht erreichbar. Schau bald wieder vorbei.',
+    'error_413_title' => 'Datei zu groß',
+    'error_413_text' => 'Die Datei ist zu groß zum Hochladen. Bitte nimm eine kleinere.',
+    'error_4xx_title' => 'Das hat nicht geklappt',
+    'error_4xx_text' => 'Die Anfrage konnte nicht bearbeitet werden. Bitte geh zurück und versuch es nochmal.',
 ];

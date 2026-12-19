@@ -75,3 +75,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
 });
 
 require __DIR__ . '/auth.php';
+
+// Unknown URLs still go through the web middleware, so the 404 page is in the visitor's language.
+Route::fallback(fn () => abort(404));
