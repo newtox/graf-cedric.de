@@ -96,6 +96,20 @@ The server runs the image from `docker-compose.yml` as a Portainer stack:
 - The app listens on `127.0.0.1:8091` behind Caddy (`reverse_proxy 127.0.0.1:8091`).
 - Migrations run automatically when the container starts.
 
+### Environment variables
+
+Set in the Portainer stack. `docker-compose.yml` already sets `APP_ENV`, `APP_DEBUG` and `SESSION_SECURE_COOKIE`.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `APP_KEY` | – | Required. Encrypts sessions and cookies, create it with `php artisan key:generate --show` |
+| `APP_URL` | – | Required. Public URL, used for links and uploaded files |
+| `APP_NAME` | `Laravel` | Site name in the title, e.g. `Graf-Cedric.de` |
+| `APP_LOCALE` | `de` | Language of the site |
+| `DB_CONNECTION` | `mysql` | Database driver |
+| `DB_HOST` / `DB_PORT` | `host.docker.internal` / `3306` | MySQL server |
+| `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | – | Database and its login |
+
 To update: push to `main`, wait for the action to finish, then use **Pull and redeploy** on the stack in Portainer.
 
 ## Contributing
