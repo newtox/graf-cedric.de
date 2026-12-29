@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class GameController extends Controller implements HasMiddleware
@@ -44,7 +45,7 @@ class GameController extends Controller implements HasMiddleware
             });
         }
 
-        $games = $query->paginate(10);
+        $games = $query->paginate(10)->withQueryString();
         $tags = Tag::all();
 
         return view('admin.games.index', compact('games', 'tags'));
@@ -105,14 +106,14 @@ class GameController extends Controller implements HasMiddleware
         $game->publisher_company_id = $this->resolveCompanyId($request, 'publisher');
 
         if ($request->hasFile('thumbnail')) {
+            $this->deleteFile($game->getRawOriginal('thumbnail'));
             $game->thumbnail = $request->file('thumbnail')->store('games', 'public');
         }
 
         $game->save();
 
-        if ($request->has('tags')) {
-            $game->tags()->sync($request->tags);
-        }
+        // The browser sends no tags at all when every box is unchecked.
+        $game->tags()->sync($request->input('tags', []));
 
         return redirect()->route('admin.games.index')
             ->with('success', __('games.messages.updated'));
@@ -120,6 +121,7 @@ class GameController extends Controller implements HasMiddleware
 
     public function destroy(Game $game): RedirectResponse
     {
+        $this->deleteFile($game->getRawOriginal('thumbnail'));
         $game->delete();
 
         return redirect()->route('admin.games.index')
@@ -152,10 +154,18 @@ class GameController extends Controller implements HasMiddleware
         $company = Company::findOrFail($request->input($prefix . '_existing_id'));
 
         if ($request->hasFile($imageField)) {
+            $this->deleteFile($company->getRawOriginal('image'));
             $company->image = $request->file($imageField)->store('companies', 'public');
             $company->save();
         }
 
         return $company->id;
+    }
+
+    private function deleteFile(?string $path): void
+    {
+        if ($path) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

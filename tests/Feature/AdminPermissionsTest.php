@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\UploadedFile;
+use App\Models\Tag;
 use App\Models\Company;
 use App\Models\Game;
 use App\Models\User;
@@ -127,5 +130,30 @@ class AdminPermissionsTest extends TestCase
         $this->actingAs($editor)->get('/admin/games')->assertOk();
         $this->actingAs($editor)->get('/admin/companies')->assertOk();
         $this->actingAs($editor)->get('/admin/tags')->assertOk();
+    }
+
+    public function test_updating_a_game_removes_unchecked_tags_and_the_old_thumbnail(): void
+    {
+        Storage::fake('public');
+        $game = Game::factory()->create(['thumbnail' => UploadedFile::fake()->image('old.png')->store('games', 'public')]);
+        $game->tags()->attach(Tag::factory()->create());
+        $old = $game->getRawOriginal('thumbnail');
+
+        $this->actingAs($this->userWithRole('Admin'))->put('/admin/games/'.$game->id, [
+            'title' => $game->title,
+            'developer_mode' => 'existing',
+            'developer_existing_id' => $game->developer_company_id,
+            'publisher_mode' => 'existing',
+            'publisher_existing_id' => $game->publisher_company_id,
+            'thumbnail' => UploadedFile::fake()->image('new.png'),
+        ])->assertSessionHasNoErrors()->assertRedirect('/admin/games');
+
+        $this->assertSame(0, $game->tags()->count());
+        Storage::disk('public')->assertMissing($old);
+        $new = $game->fresh()->getRawOriginal('thumbnail');
+        Storage::disk('public')->assertExists($new);
+
+        $this->delete('/admin/games/'.$game->id)->assertRedirect('/admin/games');
+        Storage::disk('public')->assertMissing($new);
     }
 }
